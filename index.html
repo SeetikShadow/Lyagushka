@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 05</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #c0d8fc;
+        }
+
+        #userList {
+            width: 240px;
+            display: inline-block;
+            padding: 6px 0;
+            margin: 20px 14px 0 0;
+            vertical-align: top;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+        }
+
+        #userList > li {
+            cursor: pointer;
+            list-style: none;
+            padding: 8px 12px;
+            border-bottom: 1px solid #9cbeeb;
+        }
+
+        #userList > li:last-child {
+            border-bottom: none;
+        }
+
+        #userList > li:hover {
+            background-color: #ffdcae;
+        }
+
+        #output {
+            display: inline-block;
+            border: 1px solid #49658f;
+            border-radius: 8px;
+            background-color: #ffffff;
+            padding: 14px;
+            vertical-align: top;
+            margin-top: 20px;
+            width: 340px;
+            min-height: 180px;
+        }
+    </style>
+    </style>
+</head>
+
+<body>
+    <ul id="userList"></ul>
+    <div id="output">Наведите курсор на студента...</div>
+    <script>
+        class Student {
+            constructor(firstName, lastName, age, university, grades) {
+                this.age = age;
+                this.firstName = firstName;
+                this.lastName = lastName;
+                this.age = age;
+                this.university = university;
+                this.grades = grades;
+            }
+            getFullName() {
+                return `${this.firstName} ${this.lastName}`;
+            }
+        }
+        const students = [
+            new Student(
+                "Golden", "Clements", 24,
+                {
+                    name: "National Technical University",
+                    rector: "V. V. Kovalchuk",
+                    faculties: ["Computer Science", "Cybernetics", "Applies Math"]
+                },
+                [90, 85, 95, 88]
+            ),
+            new Student(
+                "Hale",
+                "Cross",
+                21,
+                {
+                    name: "National Technical University",
+                    rector: "A. V. Morozov",
+                    faculties: ["Computer Science", "Software Engineering"]
+                },
+                [94, 96, 89, 92]
+            )
+        ];
+        const userList = document.querySelector("#userList");
+        const output = document.querySelector("#output");
+        for (let index = 0; index < students.length; index++) {
+            const currentStudent = students[index];
+            const li = document.createElement("li");
+
+            li.textContent = `${currentStudent.getFullName()} (${currentStudent.age} лет)`;
+            li.dataset.studentIndex = index;
+
+            li.addEventListener("mouseenter", function () {
+                const { name, rector, faculties } = currentStudent.university;
+                const gradesText = currentStudent.grades.join(", ");
+                const facultiesText = faculties.join(", ");
+                output.innerHTML = `
+                    <strong>${currentStudent.getFullName()}</strong><br>
+                    Возраст: ${currentStudent.age}<br><br>
+                    <strong>Университет:</strong> ${name}<br>
+                    Ректор: ${rector}<br>
+                    Факультеты: ${facultiesText}<br><br>
+                    <strong>Оценки:</strong> ${gradesText}
+                `;
+            });
+
+            userList.append(li);
+        }
+        let users = [
+            {
+                balance: '1250.89',
+                age: 24,
+                name: {
+                    first: 'Golden',
+                    last: 'Clements'
+                },
+                company: 'EWAVES',
+                email: 'golden.clements@ewaves.io'
+            },
+            {
+                balance: '3637.94',
+                age: 23,
+                name: {
+                    first: 'Francis',
+                    last: 'Hebert'
+                },
+                company: 'XPLOR',
+                email: 'francis.hebert@xplor.biz'
+            },
+            {
+                balance: '1106.44',
+                age: 31,
+                name: {
+                    first: 'Hale',
+                    last: 'Cross'
+                },
+                company: 'EARTHPURE',
+                email: 'hale.cross@earthpure.us'
+            },
+            {
+                balance: '2502.43',
+                age: 25,
+                name: {
+                    first: 'Delores',
+                    last: 'Sykes'
+                },
+                company: 'ASSITIA',
+                email: 'delores.sykes@assitia.com'
+            },
+            {
+                balance: '3651.54',
+                age: 21,
+                name: {
+                    first: 'Ryan',
+                    last: 'Bolton'
+                },
+                company: 'MOLTONIC',
+                email: 'ryan.bolton@moltonic.biz'
+            },
+            {
+                balance: '1345.79',
+                age: 21,
+                name: {
+                    first: 'Carey',
+                    last: 'Schwartz'
+                },
+                company: 'UXMOX',
+                email: 'carey.schwartz@uxmox.info'
+            },
+            {
+                balance: '3261.11',
+                age: 30,
+                name: {
+                    first: 'Trevino',
+                    last: 'Mullins'
+                },
+                company: 'TERRASYS',
+                email: 'trevino.mullins@terrasys.org'
+            },
+            {
+                balance: '1659.17',
+                age: 20,
+                name: {
+                    first: 'Gilliam',
+                    last: 'Mendez'
+                },
+                company: 'ZENTHALL',
+                email: 'gilliam.mendez@zenthall.tv'
+            },
+            {
+                balance: '2340.54',
+                age: 32,
+                name: {
+                    first: 'Brewer',
+                    last: 'Vargas'
+                },
+                company: 'QIMONK',
+                email: 'brewer.vargas@qimonk.co.uk'
+            },
+            {
+                balance: '1736.91',
+                age: 24,
+                name: {
+                    first: 'Newman',
+                    last: 'Wynn'
+                },
+                company: 'VISALIA',
+                email: 'newman.wynn@visalia.name'
+            }
+        ];
+
+        let uslerList = document.querySelector("#userList");
+        let div = document.querySelector("#output");
+        for (let index = 0; index < users.length; index++) {
+            const currentUser = users[index];
+            let li = document.createElement("li");
+            li.textContent = currentUser.name.first + " " + currentUser.name.last;
+            li.dataset.userNumber = index;
+            uslerList.append(li);
+            li.addEventListener("mousemove", function (e) {
+                div.innerHTML = `Age =${currentUser.age}<br> balance = ${currentUser.balance}<br>company =${currentUser.company}<br>Email = ${currentUser.email}`;
+            });
+
+        }
+    </script>
+</body>
+
+</html>
